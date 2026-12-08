@@ -1,0 +1,64 @@
+# Dependencies, package-manager caches, and generated build output
+**/node_modules
+**/.next
+out
+dist
+build
+.turbo
+.npm
+.pnpm-store
+.cache
+.pnp.*
+.yarn
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files and local credentials (including examples)
+**/.env
+**/.env.*
+**/.npmrc
+.aws
+.ssh
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+
+# Version control, editor settings, and local agent state
+.git
+.github
+.gitignore
+.vscode
+.idea
+.agents
+.codex
+**/*.swp
+**/*.swo
+**/*~
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
+
+# Logs, test output, temporary files, and local reports
+**/*.log
+coverage
+.nyc_output
+playwright-report
+test-results
+logs
+reports
+placed-so-far-handoff
+**/*.tmp
+**/*.temp
+**/*.bak
+**/*.old
+
+# Documentation and container tooling are not needed by the application build
+docs
+AGENTS.md
+TASKS.md
+README.md
+Dockerfile*
+compose*.yaml
+compose*.yml
+.dockerignore
