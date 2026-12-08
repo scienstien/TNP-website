@@ -9,7 +9,7 @@ services:
       migrate:
         condition: service_completed_successfully
   migrate:
-    image: scienstien/tnp:migrate-v0.0.1
+    image: scienstien/tnp-migrate:0.0.1
     restart: "no"
     init: true
     env_file:
