@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Emit the minimal server and dependencies copied into the Docker runtime image.
+  output: "standalone",
   // AGENTS.md is shared project context: `next dev` must not inject generated agent blocks into it.
   agentRules: false,
   cacheComponents: true,
