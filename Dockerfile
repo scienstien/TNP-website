@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim as builder
+FROM node:24-bookworm-slim AS builder
 
 
 WORKDIR /app
@@ -12,7 +12,20 @@ COPY . .
 
 RUN DATABASE_URL=postgresql://build:build@127.0.0.1:1/build npm run build
 
-From node:24-bookworm-slim as production
+FROM node:24-bookworm-slim AS migrate
+
+WORKDIR /app
+
+COPY --from=builder /app/docker/migrate/package.json /app/docker/migrate/package-lock.json ./
+RUN npm ci
+
+COPY --from=builder /app/drizzle.config.ts ./
+COPY --from=builder /app/db/schema.ts ./db/schema.ts
+COPY --from=builder /app/drizzle/ ./drizzle/
+
+CMD ["npm", "run", "db:migrate"]
+
+FROM node:24-bookworm-slim AS production
 WORKDIR /app
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
